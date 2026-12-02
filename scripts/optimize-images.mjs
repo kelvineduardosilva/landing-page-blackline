@@ -10,6 +10,7 @@ const limits = {
   comparison: 1448,
   studio: 1600,
   gallery: 1448,
+  faq: 960,
   cta: 1920,
 };
 
