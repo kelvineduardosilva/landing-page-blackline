@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("./manrope-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #09090b;
+  --surface: #151518;
+  --line: #242428;
+  --accent: #dc2626;
+  --accent-ink: #ff7474;
+  --text: #f5f5f5;
+  --muted: #a1a1aa;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --gutter: clamp(18px, 5vw, 80px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font: 400 1rem/1.65 "Manrope Variable", Manrope, system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+.wrap { width: min(100%, 1220px); margin-inline: auto; padding-inline: var(--gutter); }
+.skip-link { position: absolute; z-index: 1; top: 8px; left: var(--gutter); background: var(--surface); padding: 10px 12px; }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.privacy-header { border-bottom: 1px solid var(--line); }
+.privacy-header__inner { display: flex; justify-content: space-between; align-items: center; min-height: 80px; gap: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.brand__mark { flex: none; width: 29px; height: 37px; fill: var(--accent); }
+.brand__type { display: grid; line-height: 1; }
+.brand__type strong { font: 800 2rem/.85 var(--display); letter-spacing: .028em; transform: skewX(-9deg); }
+.brand__type small { margin-top: 6px; color: var(--muted); font-size: .53rem; font-weight: 700; letter-spacing: .175em; white-space: nowrap; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: .875rem; text-decoration: none; }
+.back span { color: var(--accent-ink); }
+.back:hover { text-decoration: underline; }
+
+.privacy-title { padding-block: clamp(38px, 8vw, 92px) clamp(24px, 5vw, 46px); border-bottom: 1px solid var(--line); }
+.privacy-title h1 { max-width: 20ch; font-size: clamp(2.75rem, 6vw, 6.25rem); line-height: .95; letter-spacing: -.02em; }
+.privacy-title p { margin-top: 16px; color: var(--muted); font-size: .875rem; }
+.privacy-layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: start; gap: clamp(26px, 5vw, 70px); padding-block: 32px 72px; }
+.privacy-index { position: sticky; top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; }
+.privacy-index summary { color: var(--text); font-size: .875rem; font-weight: 700; cursor: pointer; }
+.privacy-index ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.privacy-index a { display: grid; align-items: center; min-height: 34px; color: var(--muted); font-size: .875rem; text-decoration: none; }
+.privacy-index a:is(:hover, :focus-visible) { color: var(--text); text-decoration: underline; }
+.privacy-content { max-width: 72ch; overflow-wrap: anywhere; }
+.privacy-content section { scroll-margin-top: 24px; }
+.privacy-content section + section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.privacy-content h2 { font-size: clamp(2rem, 3.5vw, 2.6rem); line-height: 1; }
+.privacy-content h3 { margin-top: 20px; font-size: 1.45rem; line-height: 1.1; }
+.privacy-content p, .privacy-content ul { margin-top: 12px; }
+.privacy-content ul { padding-left: 1.25rem; }
+.privacy-content li + li { margin-top: 6px; }
+.privacy-content section a { color: var(--accent-ink); }
+.privacy-return { margin-top: 28px; }
+.privacy-footer { border-top: 1px solid var(--line); padding-block: 20px; color: var(--muted); font-size: .8125rem; }
+
+@media (max-width: 767px) {
+  .privacy-header__inner { min-height: 66px; }
+  .brand { gap: 5px; }
+  .brand__mark { width: 22px; height: 29px; }
+  .brand__type strong { font-size: 1.52rem; }
+  .brand__type small { margin-top: 5px; font-size: .425rem; }
+  .privacy-layout { grid-template-columns: minmax(0, 1fr); padding-top: 22px; }
+  .privacy-index { position: static; }
+}

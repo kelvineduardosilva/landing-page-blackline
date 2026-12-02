@@ -15,6 +15,7 @@
 }
 .btn--primary { background: var(--accent-button); color: var(--white); }
 .btn--outline { border-color: rgb(245 245 245 / 36%); background: rgb(9 9 11 / 46%); color: var(--text); }
+.quote-pulse { display: inline-flex; max-width: 100%; }
 .text-button {
   display: inline-flex;
   align-items: center;
@@ -162,6 +163,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .quote-pulse { animation: quote-pulse 2.4s ease-in-out infinite; }
   [data-hero-pending] .hero :is(.hero__frame--first, .hero__foot),
   [data-hero-pending] .hero__copy :is(.eyebrow, h1 span, .hero__lead, .hero__actions) {
     opacity: 0;
@@ -170,6 +172,11 @@
   .is-reveal-pending { opacity: 0; }
   .service.is-revealing { transition-property: border-color; }
   .btn.is-revealing { transition-property: background-color, border-color; }
+}
+
+@keyframes quote-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
 }
 
 @media (prefers-reduced-motion: reduce) {
