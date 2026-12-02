@@ -27,6 +27,15 @@
   .hero__frame--first img { object-position: 68% center; }
 }
 
+@media (width < 768px), (width < 1024px) and (aspect-ratio <= 4/5) {
+  .hero__frame:not(.hero__frame--first) { background: var(--background); }
+  .hero__frame:not(.hero__frame--first) img {
+    height: min(100%, 100svh);
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
 @media (max-width: 767px) {
   :root { --header-height: 66px; --gutter: clamp(18px, 5.1vw, 34px); }
   .header-inner { grid-template-columns: 1fr auto; gap: 9px; }
@@ -51,7 +60,6 @@
   .hero__actions .btn { min-height: 44px; padding-inline: 11px; font-size: .8125rem; }
   .hero__actions .btn .icon { width: 1em; height: 1em; }
   .hero__frame--first img { object-position: 58% 49%; }
-  .hero__frame--profile img { object-position: 27% center; }
   .hero__shade {
     background: linear-gradient(0deg, var(--background), transparent 21%),
       linear-gradient(180deg, rgb(9 9 11 / 68%), rgb(9 9 11 / 19%) 34%, transparent 61%);

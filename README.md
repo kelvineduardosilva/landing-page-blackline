@@ -27,7 +27,7 @@ Use o endereço exibido por `npm run dev` para acompanhar alterações nos arqui
 npm run optimize:images
 ```
 
-O script procura PNGs recursivamente em `public/images` e grava os WebPs ao lado dos originais, com as proporções preservadas e sem ampliação. As duas imagens do comparador têm as mesmas dimensões finais. Os PNGs permanecem no repositório e a build publica as versões otimizadas.
+O script procura PNGs recursivamente em `public/images` e grava os WebPs ao lado dos originais, com as proporções preservadas e sem ampliação. As duas imagens do comparador têm as mesmas dimensões finais. A build publica as versões otimizadas.
 
 ## Build e publicação
 

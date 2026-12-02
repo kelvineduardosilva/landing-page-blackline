@@ -152,9 +152,18 @@
           <source media="(width < 768px), (width < 1024px) and (aspect-ratio <= 4/5)" srcset="./public/images/hero/04-Porsche-mobile.webp" width="941" height="1672">
           <img src="./public/images/hero/01-Porsche-principal.webp" width="1672" height="941" alt="" fetchpriority="high">
         </picture>
-        <div class="hero__frame hero__frame--profile"><img data-src="./public/images/hero/02-Porsche-perfil.webp" width="1672" height="941" alt="" decoding="async"></div>
-        <div class="hero__frame hero__frame--rear"><img data-src="./public/images/hero/03-Porsche-traseira.webp" width="1672" height="941" alt="" decoding="async"></div>
-        <div class="hero__frame hero__frame--detail"><img data-src="./public/images/hero/05-detalhes-da-porsche.webp" width="1672" height="941" alt="" decoding="async"></div>
+        <picture class="hero__frame hero__frame--profile">
+          <source media="(width < 768px), (width < 1024px) and (aspect-ratio <= 4/5)" data-srcset="./public/images/hero/02-Porsche-perfil-mobile.webp" width="941" height="1671">
+          <img data-src="./public/images/hero/02-Porsche-perfil.webp" width="1672" height="941" alt="" decoding="async">
+        </picture>
+        <picture class="hero__frame hero__frame--rear">
+          <source media="(width < 768px), (width < 1024px) and (aspect-ratio <= 4/5)" data-srcset="./public/images/hero/03-Porsche-traseira-mobile.webp" width="941" height="1672">
+          <img data-src="./public/images/hero/03-Porsche-traseira.webp" width="1672" height="941" alt="" decoding="async">
+        </picture>
+        <picture class="hero__frame hero__frame--detail">
+          <source media="(width < 768px), (width < 1024px) and (aspect-ratio <= 4/5)" data-srcset="./public/images/hero/05-detalhes-da-porsche-mobile.webp" width="941" height="1672">
+          <img data-src="./public/images/hero/05-detalhes-da-porsche.webp" width="1672" height="941" alt="" decoding="async">
+        </picture>
         <div class="hero__shade"></div>
         <div class="hero__scan"></div>
       </div>

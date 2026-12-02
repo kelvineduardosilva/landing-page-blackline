@@ -42,16 +42,25 @@ function preloadFrames(frames) {
   for (const frame of frames.slice(1)) {
     const image = frame.querySelector('img');
     if (image.hasAttribute('src')) continue;
-    image.src = image.dataset.src;
-    image.decode().then(() => frame.classList.add('is-ready'), (error) => {
-      // A loaded image can still render when the browser rejects an explicit decode.
-      if (image.complete && image.naturalWidth > 0) {
-        frame.classList.add('is-ready');
-        return;
+    const source = frame.querySelector('source');
+
+    image.onload = async () => {
+      try {
+        await image.decode();
+      } catch {
+        if (!image.complete || !image.naturalWidth) return;
       }
-      console.warn('Não foi possível carregar a fotografia da Porsche.', image.src, error);
+      frame.classList.add('is-ready');
+    };
+    image.onerror = () => {
+      if (!image.hasAttribute('src')) return;
+      console.warn('Não foi possível carregar a fotografia da Porsche.', image.currentSrc || image.src);
+      frame.classList.remove('is-ready');
+      source.removeAttribute('srcset');
       image.removeAttribute('src');
-    });
+    };
+    source.srcset = source.dataset.srcset;
+    image.src = image.dataset.src;
   }
 }
 
@@ -76,6 +85,8 @@ function cinematicHero(hero, frames, finishIntro) {
   const chapters = [...hero.querySelectorAll('.hero__track i')];
   const number = hero.querySelector('.hero__chapter-number');
   const scan = hero.querySelector('.hero__scan');
+  const portraitFrames = matchMedia(frames[1].querySelector('source').media);
+  const secondaryScale = (desktop, mobile) => () => portraitFrames.matches ? mobile : desktop;
   let lastChapter = -1;
 
   preloadFrames(frames);
@@ -115,18 +126,18 @@ function cinematicHero(hero, frames, finishIntro) {
     .addLabel('detalhes', 2.48)
     .to(firstImage, { scale: 1.19, xPercent: -1.6, duration: .92 }, 'principal')
     .to(copy, { autoAlpha: 0, y: -30, duration: .64, ease: 'power1.inOut' }, .12)
-    .fromTo(frames[1].querySelector('img'), { scale: 1.035 }, { scale: 1.095, xPercent: 1, duration: 1.26 }, 'perfil')
+    .fromTo(frames[1].querySelector('img'), { scale: secondaryScale(1.035, 1.02) }, { scale: secondaryScale(1.095, 1.055), xPercent: 1, duration: 1.26 }, 'perfil')
     .to(frames[1], { opacity: 1, duration: .48, ease: 'sine.inOut' }, 'perfil')
     .to(notes[0], { opacity: 1, duration: .22 }, .87)
     .to(notes[0], { opacity: 0, duration: .22 }, 1.54)
-    .fromTo(frames[2].querySelector('img'), { scale: 1.045 }, { scale: 1.115, yPercent: -1, duration: 1.24 }, 'traseira')
+    .fromTo(frames[2].querySelector('img'), { scale: secondaryScale(1.045, 1.02) }, { scale: secondaryScale(1.115, 1.06), yPercent: -1, duration: 1.24 }, 'traseira')
     .to(frames[2], { opacity: 1, duration: .52, ease: 'sine.inOut' }, 'traseira')
     .to(scan, { opacity: .82, duration: .16 }, 1.88)
     .fromTo(scan, { y: 0 }, { y: () => hero.offsetHeight * .34, duration: .54, ease: 'sine.inOut' }, 1.88)
     .to(scan, { opacity: 0, duration: .22 }, 2.24)
     .to(notes[1], { opacity: 1, duration: .22 }, 1.88)
     .to(notes[1], { opacity: 0, duration: .22 }, 2.52)
-    .fromTo(frames[3].querySelector('img'), { scale: 1.015 }, { scale: 1.135, xPercent: -.8, duration: 1.52 }, 'detalhes')
+    .fromTo(frames[3].querySelector('img'), { scale: secondaryScale(1.015, 1.01) }, { scale: secondaryScale(1.135, 1.035), xPercent: -.8, duration: 1.52 }, 'detalhes')
     .to(frames[3], { opacity: 1, duration: .52, ease: 'sine.inOut' }, 'detalhes')
     .to(notes[2], { opacity: 1, duration: .24 }, 2.92)
     .to(notes[2], { opacity: 0, duration: .18 }, 3.82);
