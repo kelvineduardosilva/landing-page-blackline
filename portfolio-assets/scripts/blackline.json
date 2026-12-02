@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:5173/",
+  "project": "blackline",
+  "output": "..",
+  "headerSelector": ".site-header",
+  "fps": 30,
+  "hold": 1.1,
+  "heroHold": 3,
+  "footerHold": 3,
+  "showcase": { "hold": 3, "fade": 0.6, "background": "#141518" },
+  "desktop": {
+    "width": 1920, "height": 1080, "screenshotScale": 2, "videoScale": 1, "scrollSpeed": 485
+  },
+  "mobile": {
+    "width": 390, "height": 844, "screenshotScale": 3, "videoScale": 2, "scrollSpeed": 405
+  },
+  "sections": [
+    { "name": "hero", "selector": "#inicio", "position": "start" },
+    { "name": "servicos", "selector": "#servicos", "desktop": { "offset": 105, "videoOffset": -45 } },
+    { "name": "resultados", "selector": "#resultados" },
+    { "name": "estudio", "selector": "#sobre" },
+    { "name": "galeria", "selector": "#galeria" },
+    { "name": "faq", "selector": "#faq" },
+    { "name": "contato", "selector": "#contato" },
+    { "name": "rodape", "selector": "footer", "position": "end" }
+  ],
+  "interactions": {
+    "menu": { "open": ".menu-toggle", "close": "#mobile-menu [data-close]", "dialog": "#mobile-menu" },
+    "comparison": ".comparison__frame input[type=range]",
+    "middleService": "#servicos .service:nth-child(3)",
+    "studioPhoto": ".studio__visual",
+    "map": ".footer-map iframe",
+    "gallery": { "open": "[data-gallery='0']", "next": "#gallery-dialog [data-next]", "close": "#gallery-dialog [data-close]", "dialog": "#gallery-dialog" },
+    "faq": "#faq details:nth-of-type(2) > summary",
+    "faqReturn": "#faq details:first-of-type > summary",
+    "quote": { "open": "#contato [data-quote]", "close": "#quote-dialog [data-close]", "dialog": "#quote-dialog" }
+  }
+}

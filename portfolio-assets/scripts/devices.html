@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Apresentação com dispositivos</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; }
+  .composition { position: relative; width: 2560px; height: 1440px; }
+  .monitor, .phone, .foot, .stem, .shadow { position: absolute; }
+  .shadow { pointer-events: none; border-radius: 50%; background: #08080b; }
+  .monitor-shadow { left: 496px; top: 1271px; width: 982px; height: 45px; opacity: .35; filter: blur(30px); }
+  .phone-shadow { left: 1900px; top: 1280px; width: 560px; height: 31px; opacity: .3; filter: blur(27px); }
+  .monitor {
+    left: 112px; top: 166px; width: 1752px; height: 1008px; z-index: 2;
+    border: 2px solid transparent; border-radius: 27px;
+    background: linear-gradient(173deg, #303138, #121316 29%, #1c1d21 78%, #36373d) padding-box,
+      linear-gradient(157deg, #85858d, #494a50 20%, #15151a 65%, #626369 100%) border-box;
+    box-shadow: 0 16px 48px #08080c42, 0 3px 10px #08080c65, inset 0 0 0 2px #08080a70;
+  }
+  .monitor::after {
+    content: ""; position: absolute; bottom: 10px; right: 36px; width: 6px; height: 2px;
+    background: #a5a7aa; border-radius: 3px; box-shadow: 0 0 6px #d7dedf54;
+  }
+  .monitor-screen, .phone-screen {
+    position: absolute; overflow: hidden; display: block; background: #09090b;
+    object-fit: contain;
+  }
+  .monitor-screen {
+    left: 10px; top: 10px; width: 1728px; height: 972px; border-radius: 15px;
+    box-shadow: 0 0 0 1px #07070a;
+  }
+  .stem {
+    z-index: 1; left: 862px; top: 1169px; width: 252px; height: 117px;
+    clip-path: polygon(14% 0, 86% 0, 95% 100%, 5% 100%);
+    background: linear-gradient(180deg, #050506a6, transparent 34%, #12121635),
+      linear-gradient(90deg, #303139, #62636a 6%, #44464c 30%, #34353b 82%, #4c4e56 97%, #24252a);
+  }
+  .foot {
+    left: 742px; top: 1276px; width: 492px; height: 27px; border-radius: 49% 49% 32% 32%;
+    border-bottom: 3px solid #1b1b20;
+    background: linear-gradient(180deg, #37383f 10%, #70717b 61%, #414249 77%, #28292e);
+    box-shadow: 0 6px 12px #05050655, inset 0 1px #96969d48;
+  }
+  .phone {
+    left: 1968px; top: 344px; width: 460px; height: 961px; z-index: 2;
+    border: 3px solid transparent; border-radius: 57px;
+    background: linear-gradient(162deg, #1b1b20, #0b0c0e 56%, #1d1d22) padding-box,
+      linear-gradient(148deg, #92929b, #44464e 26%, #24252a 61%, #666974 91%, #323338) border-box;
+    box-shadow: 0 18px 43px #08080b45, 0 4px 13px #05050770, inset 0 0 0 2px #81828c3a;
+  }
+  .phone-screen {
+    top: 10px; left: 11px; width: 432px; height: calc(432px * 844 / 390); border-radius: 42px;
+    box-shadow: 0 0 0 1px #050507;
+  }
+  .phone::before, .phone::after {
+    content: ""; position: absolute; width: 4px; border-radius: 2px;
+    background: linear-gradient(180deg, #5a5c66, #202127 12%, #363841 86%, #15161b);
+  }
+  .phone::before { left: -6px; top: 178px; height: 62px; box-shadow: 0 77px #2b2c33; }
+  .phone::after { right: -6px; top: 230px; height: 84px; }
+</style>
+</head>
+<body>
+  <main class="composition">
+    <div class="shadow monitor-shadow"></div>
+    <div class="shadow phone-shadow"></div>
+    <div class="stem"></div>
+    <div class="foot"></div>
+    <div class="monitor"><img class="monitor-screen" alt="Blackline em desktop"></div>
+    <div class="phone"><img class="phone-screen" alt="Blackline em mobile"></div>
+  </main>
+</body>
+</html>
